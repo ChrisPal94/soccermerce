@@ -1,0 +1,61 @@
+name: sync-catalog
+
+on:
+  schedule:
+    # Daily 06:00 UTC — catalog refresh from the supplier source
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run catalog sync
+        run: node scripts/sync-catalog.mjs
+
+      - name: Check for changes
+        id: check
+        run: |
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open catalog update PR
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "soccermerce-bot"
+          git config user.email "bot@soccermerce.local"
+          BRANCH="catalog-sync-$(date +%Y%m%d)"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "chore(catalog): sync fuente mayorista asiática"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(catalog): actualización automática del catálogo" \
+            --body "Sync automático del catálogo (fuente mayorista asiática). Revisá el diff antes de mergear."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

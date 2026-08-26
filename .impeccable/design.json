@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-26T01:00:00Z",
+  "title": "Design System: Soccermerce",
+  "extensions": {
+    "colorMeta": {
+      "wood": { "role": "neutral", "displayName": "Wood", "canonical": "#221912" },
+      "wood-deep": { "role": "neutral", "displayName": "Wood Deep", "canonical": "#171009" },
+      "panel": { "role": "neutral", "displayName": "Panel", "canonical": "#2c2016" },
+      "card": { "role": "neutral", "displayName": "Card", "canonical": "#33261a" },
+      "chalk": { "role": "neutral", "displayName": "Chalkboard", "canonical": "#1c3327" },
+      "cream": { "role": "neutral", "displayName": "Cream", "canonical": "#f2e8d0" },
+      "cream-soft": { "role": "neutral", "displayName": "Cream Soft", "canonical": "#d9cba9" },
+      "cream-faint": { "role": "neutral", "displayName": "Cream Faint", "canonical": "#ab9873" },
+      "brass": { "role": "primary", "displayName": "Brass", "canonical": "#c9a24b" },
+      "brass-bright": { "role": "primary", "displayName": "Brass Bright", "canonical": "#e0bc62" },
+      "line": { "role": "neutral", "displayName": "Line", "canonical": "#4a3a28" },
+      "line-strong": { "role": "neutral", "displayName": "Line Strong", "canonical": "#5f4c33" },
+      "success": { "role": "semantic", "displayName": "Success", "canonical": "#58a56c" },
+      "alert": { "role": "semantic", "displayName": "Alert", "canonical": "#d06a52" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headlines and club names only." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs and descriptions." },
+      "label": { "displayName": "Label", "purpose": "Slot indices and metadata." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Default easing for state transitions (hover, focus)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action: add to cart, confirm order.",
+      "html": "<button class=\"ds-btn-primary\">AGREGAR AL CARRITO</button>",
+      "css": ".ds-btn-primary { background: #f2e8d0; color: #221912; padding: 12px 20px; border-radius: 2px; font-weight: 600; font-size: 14px; border: none; transition: background 0.2s; } .ds-btn-primary:hover { background: #e0bc62; }"
+    },
+    {
+      "name": "Jersey Swatch",
+      "kind": "custom",
+      "refersTo": "jersey-swatch",
+      "description": "The bar sticker: club colors as a 4/5 gradient block with the club code.",
+      "html": "<div class=\"ds-swatch\" style=\"background: linear-gradient(160deg, #ef0107 0%, #ef0107 55%, #ffffff 55%, #ffffff 100%)\"><span>ARS</span></div>",
+      "css": ".ds-swatch { aspect-ratio: 4/5; border-radius: 2px; display: flex; align-items: center; justify-content: center; } .ds-swatch span { font-family: Anton, sans-serif; font-size: 2rem; text-transform: uppercase; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Pub del Barrio",
+    "overview": "Soccermerce se siente como el pub local de un club inglés querido: madera oscura en el ground, crema de pizarra para el texto, latón como acento, y una sección de pizarra verde para lo retro.",
+    "keyCharacteristics": [
+      "Madera oscura + crema de pizarra, nunca blanco puro.",
+      "Latón como acento de escasez y foco.",
+      "Pizarra verde para lo retro.",
+      "Slots numerados en mono (Nº 001).",
+      "Colores de club confinados al producto."
+    ],
+    "rules": [
+      { "name": "The Club-Colors-Live-In-The-Product Rule", "body": "Los colores de club aparecen solo en el swatch de la camiseta.", "section": "colors" },
+      { "name": "The Flat-By-Default Rule", "body": "Sin sombras; la profundidad es tonal.", "section": "elevation" },
+      { "name": "The Slot-Number Rule", "body": "Todo índice de la barra usa mono tabular.", "section": "typography" }
+    ],
+    "dos": [
+      "Usar madera oscura como ground y crema para texto.",
+      "Reservar el latón para escasez y foco.",
+      "Numerar cada producto como slot de la barra en mono tabular.",
+      "Confinar los colores de club al swatch del producto."
+    ],
+    "donts": [
+      "No usar gradientes de texto.",
+      "No usar kickers/eyebrows sobre headings.",
+      "No usar glifos Unicode o emoji como iconos.",
+      "No usar sombras de elevación.",
+      "No usar colores de club en el chrome de la interfaz.",
+      "No aclarar el ground a beige claro."
+    ]
+  }
+}

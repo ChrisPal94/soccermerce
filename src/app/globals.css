@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
+/* ============================================================
+   SOCcermerce — El Pub del Barrio (fútbol inglés)
+   Ground: madera oscura + cuero. Ink: crema de pizarra.
+   Acento: latón + dorado de cerveza. Sección: verde pizarra.
+   Los colores de club viven en el swatch del producto.
+   ============================================================ */
+
+@theme {
+  /* Ground & ink — dark pub wood + chalkboard cream */
+  --color-wood: #221912;
+  --color-wood-deep: #171009;
+  --color-panel: #2c2016;
+  --color-card: #33261a;
+  --color-chalk: #1c3327;
+  --color-cream: #f2e8d0;
+  --color-cream-soft: #d9cba9;
+  --color-cream-faint: #ab9873;
+
+  /* Brass / beer gold */
+  --color-brass: #c9a24b;
+  --color-brass-bright: #e0bc62;
+  --color-silver: #a89878;
+
+  /* Lines & states */
+  --color-line: #4a3a28;
+  --color-line-strong: #5f4c33;
+  --color-alert: #d06a52;
+  --color-success: #58a56c;
+
+  /* Type */
+  --font-display: var(--font-anton);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-plex-mono);
+}
+
+/* ---------- Browser surfaces carry the design too ---------- */
+
+::selection {
+  background: var(--color-brass);
+  color: var(--color-wood);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  scrollbar-color: var(--color-line-strong) var(--color-wood);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scrollbar-width: thin;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-wood);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Focus ring: brass, from the palette */
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* Tabular numerals for data */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wood grain — the pub's dark timber surface */
+.paper-grain {
+  background-image: radial-gradient(
+    rgba(242, 232, 208, 0.03) 1px,
+    transparent 1px
+  );
+  background-size: 5px 5px;
+}
+
+/* Brass sheen for the gold accents */
+.foil {
+  background: linear-gradient(
+    135deg,
+    #8a6514 0%,
+    #e0bc62 28%,
+    #f5e0a0 50%,
+    #e0bc62 72%,
+    #8a6514 100%
+  );
+  background-size: 200% 200%;
+}
+
+/* Chalk scoreboard texture */
+.chalk-texture {
+  background-image: radial-gradient(
+    rgba(242, 232, 208, 0.05) 1px,
+    transparent 1px
+  );
+  background-size: 6px 6px;
+}
+
+/* Slot number chip — mono, like the fixture list */
+.slot-number {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Club code on the swatch — subtle relief shadow, documented in DESIGN.md
+   (Elevation & Depth). One value, used across card/detail/cart. */
+.swatch-code {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+/* Overprint badge for foil and slot labels on any club swatch. */
+.foil-badge {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
