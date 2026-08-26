@@ -105,7 +105,7 @@ export default async function ProductoPage({
                 </p>
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(
-                    `Hola, quiero pedir la ${club.name} ${name} (${season}). Talla: `
+                    `Hola, quiero pedir la ${club.name} ${name} (${season}). Talla: `,
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

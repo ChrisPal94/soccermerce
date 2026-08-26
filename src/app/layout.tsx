@@ -20,9 +20,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Soccermerce — Camisetas del fútbol inglés, originales",
+  title: "Soccermerce — Camisetas importadas, bajo pedido",
   description:
-    "Camisetas de clubes ingleses, originales y verificadas. Tu club, tu pub.",
+    "Camisetas de fútbol importadas bajo pedido, con data y fotos reales del proveedor. Tu club, tu pub.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -52,7 +52,10 @@ export default function CarritoPage() {
               <ul className="flex flex-col divide-y divide-line border-y border-line">
                 {items.map(({ jersey, size, qty }) => {
                   return (
-                    <li key={jersey.id} className="flex items-center gap-4 py-4">
+                    <li
+                      key={jersey.id}
+                      className="flex items-center gap-4 py-4"
+                    >
                       <div className="h-16 w-14 shrink-0 overflow-hidden rounded-sm border border-line bg-card">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -90,7 +93,9 @@ export default function CarritoPage() {
                 <dl className="mt-4 flex flex-col gap-2 text-sm">
                   <div className="flex justify-between">
                     <dt className="text-cream-soft">Subtotal</dt>
-                                        <dd className="tabular font-medium text-cream">${subtotal}</dd>
+                    <dd className="tabular font-medium text-cream">
+                      ${subtotal}
+                    </dd>
                   </div>
                   <div className="flex justify-between">
                     <dt className="text-cream-soft">Envío</dt>
@@ -98,7 +103,9 @@ export default function CarritoPage() {
                   </div>
                   <div className="mt-2 flex justify-between border-t border-line pt-3 text-base">
                     <dt className="font-semibold text-cream">Total</dt>
-                                        <dd className="tabular font-semibold text-cream">${subtotal}</dd>
+                    <dd className="tabular font-semibold text-cream">
+                      ${subtotal}
+                    </dd>
                   </div>
                 </dl>
                 <Link

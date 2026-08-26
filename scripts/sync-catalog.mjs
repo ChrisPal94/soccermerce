@@ -44,33 +44,330 @@ const UA =
  * incorpora; los duplicados de un mismo club se discriminan por "note".
  */
 const CURATED = [
-  ["liverpool", "LIV", "Liverpool", "#c8102e", "#ffffff", "#00b2a9", "actual", "2025-26", "", 27],
-  ["arsenal", "ARS", "Arsenal", "#ef0107", "#ffffff", "#ef0107", "actual", "2025-26", "", 27],
-  ["man city", "MCI", "Manchester City", "#6cabdd", "#1c2c5b", "#e8b13b", "actual", "2025-26", "", 27],
-  ["ac milan", "MIL", "AC Milan", "#fb090b", "#000000", "#000000", "actual", "2024-25", "", 27],
-  ["juventus", "JUV", "Juventus", "#ffffff", "#000000", "#ffffff", "actual", "2025-26", "", 27],
-  ["juventus away", "JUV", "Juventus", "#ffffff", "#000000", "#1a2c5b", "actual", "2025-26", "Visitante", 27],
-  ["ajax", "AJA", "Ajax", "#d2122e", "#ffffff", "#000000", "actual", "2025-26", "", 27],
-  ["marseille", "OM", "Marseille", "#2faee0", "#ffffff", "#1a1a1a", "actual", "2025-26", "", 27],
-  ["alnassr", "NAS", "Al Nassr", "#ffd700", "#002f6c", "#ffd700", "actual", "2025-26", "", 27],
-  ["rc lens", "RCL", "RC Lens", "#d9b310", "#ffffff", "#1a1a1a", "retro", "2023", "", 27],
-  ["oasis", "OAS", "Oasis x Adidas", "#000000", "#ffffff", "#999999", "especial", "2025", "Collab", 35],
-  ["stüssy", "STU", "Stüssy", "#111111", "#ffffff", "#555555", "especial", "2025", "Collab", 35],
-  ["travis scott", "TS", "Travis Scott x Nike", "#3b2f2f", "#d4c9a9", "#8b7355", "especial", "2025", "Collab", 35],
-  ["argentina", "ARG", "Argentina", "#75aadb", "#ffffff", "#f6b40e", "actual", "2025-26", "Adidas", 30],
-  ["brazil", "BRA", "Brasil", "#ffdf00", "#009c3b", "#002776", "actual", "2025-26", "", 30],
-  ["france", "FRA", "Francia", "#002395", "#ffffff", "#ed2939", "actual", "2024", "Euro", 30],
-  ["portugal 24-25", "POR", "Portugal", "#a4161a", "#006600", "#a4161a", "actual", "2024-25", "", 30],
-  ["real madrid home", "RMA", "Real Madrid", "#febd11", "#ffffff", "#ffffff", "actual", "2025-26", "Adidas", 27],
-  ["real madrid blue", "RMA", "Real Madrid", "#1f2a5a", "#ffffff", "#febd11", "especial", "2025-26", "Alterna", 30],
-  ["bayern", "FCB", "Bayern Munich", "#dc052d", "#ffffff", "#0066b2", "actual", "2025-26", "Kids", 27],
-  ["germany", "GER", "Alemania", "#ffffff", "#000000", "#dd0000", "actual", "2025-26", "", 27],
-  ["psg", "PSG", "Paris Saint-Germain", "#004170", "#da291c", "#ffffff", "actual", "2025-26", "", 27],
-  ["nike x psg", "PSG", "Paris Saint-Germain", "#004170", "#da291c", "#ffffff", "especial", "2025-26", "Collab Jordan", 35],
-  ["inter miami", "MIA", "Inter Miami", "#f8b300", "#000000", "#000000", "especial", "2025", "Messi", 35],
-  ["flamengo", "FLA", "Flamengo", "#c8102e", "#000000", "#c8102e", "actual", "2025-26", "", 27],
-  ["italia 2006", "ITA", "Italia 2006", "#008c45", "#cd212a", "#008c45", "retro", "2006", "Adidas", 32],
-  ["kaka", "KAK", "Kaká", "#000000", "#ffd700", "#8b0000", "retro", "2007", "Milán", 32],
+  [
+    "liverpool",
+    "LIV",
+    "Liverpool",
+    "#c8102e",
+    "#ffffff",
+    "#00b2a9",
+    "actual",
+    "2025-26",
+    "",
+    27,
+  ],
+  [
+    "arsenal",
+    "ARS",
+    "Arsenal",
+    "#ef0107",
+    "#ffffff",
+    "#ef0107",
+    "actual",
+    "2025-26",
+    "",
+    27,
+  ],
+  [
+    "man city",
+    "MCI",
+    "Manchester City",
+    "#6cabdd",
+    "#1c2c5b",
+    "#e8b13b",
+    "actual",
+    "2025-26",
+    "",
+    27,
+  ],
+  [
+    "ac milan",
+    "MIL",
+    "AC Milan",
+    "#fb090b",
+    "#000000",
+    "#000000",
+    "actual",
+    "2024-25",
+    "",
+    27,
+  ],
+  [
+    "juventus",
+    "JUV",
+    "Juventus",
+    "#ffffff",
+    "#000000",
+    "#ffffff",
+    "actual",
+    "2025-26",
+    "",
+    27,
+  ],
+  [
+    "juventus away",
+    "JUV",
+    "Juventus",
+    "#ffffff",
+    "#000000",
+    "#1a2c5b",
+    "actual",
+    "2025-26",
+    "Visitante",
+    27,
+  ],
+  [
+    "ajax",
+    "AJA",
+    "Ajax",
+    "#d2122e",
+    "#ffffff",
+    "#000000",
+    "actual",
+    "2025-26",
+    "",
+    27,
+  ],
+  [
+    "marseille",
+    "OM",
+    "Marseille",
+    "#2faee0",
+    "#ffffff",
+    "#1a1a1a",
+    "actual",
+    "2025-26",
+    "",
+    27,
+  ],
+  [
+    "alnassr",
+    "NAS",
+    "Al Nassr",
+    "#ffd700",
+    "#002f6c",
+    "#ffd700",
+    "actual",
+    "2025-26",
+    "",
+    27,
+  ],
+  [
+    "rc lens",
+    "RCL",
+    "RC Lens",
+    "#d9b310",
+    "#ffffff",
+    "#1a1a1a",
+    "retro",
+    "2023",
+    "",
+    27,
+  ],
+  [
+    "oasis",
+    "OAS",
+    "Oasis x Adidas",
+    "#000000",
+    "#ffffff",
+    "#999999",
+    "especial",
+    "2025",
+    "Collab",
+    35,
+  ],
+  [
+    "stüssy",
+    "STU",
+    "Stüssy",
+    "#111111",
+    "#ffffff",
+    "#555555",
+    "especial",
+    "2025",
+    "Collab",
+    35,
+  ],
+  [
+    "travis scott",
+    "TS",
+    "Travis Scott x Nike",
+    "#3b2f2f",
+    "#d4c9a9",
+    "#8b7355",
+    "especial",
+    "2025",
+    "Collab",
+    35,
+  ],
+  [
+    "argentina",
+    "ARG",
+    "Argentina",
+    "#75aadb",
+    "#ffffff",
+    "#f6b40e",
+    "actual",
+    "2025-26",
+    "Adidas",
+    30,
+  ],
+  [
+    "brazil",
+    "BRA",
+    "Brasil",
+    "#ffdf00",
+    "#009c3b",
+    "#002776",
+    "actual",
+    "2025-26",
+    "",
+    30,
+  ],
+  [
+    "france",
+    "FRA",
+    "Francia",
+    "#002395",
+    "#ffffff",
+    "#ed2939",
+    "actual",
+    "2024",
+    "Euro",
+    30,
+  ],
+  [
+    "portugal 24-25",
+    "POR",
+    "Portugal",
+    "#a4161a",
+    "#006600",
+    "#a4161a",
+    "actual",
+    "2024-25",
+    "",
+    30,
+  ],
+  [
+    "real madrid home",
+    "RMA",
+    "Real Madrid",
+    "#febd11",
+    "#ffffff",
+    "#ffffff",
+    "actual",
+    "2025-26",
+    "Adidas",
+    27,
+  ],
+  [
+    "real madrid blue",
+    "RMA",
+    "Real Madrid",
+    "#1f2a5a",
+    "#ffffff",
+    "#febd11",
+    "especial",
+    "2025-26",
+    "Alterna",
+    30,
+  ],
+  [
+    "bayern",
+    "FCB",
+    "Bayern Munich",
+    "#dc052d",
+    "#ffffff",
+    "#0066b2",
+    "actual",
+    "2025-26",
+    "Kids",
+    27,
+  ],
+  [
+    "germany",
+    "GER",
+    "Alemania",
+    "#ffffff",
+    "#000000",
+    "#dd0000",
+    "actual",
+    "2025-26",
+    "",
+    27,
+  ],
+  [
+    "psg",
+    "PSG",
+    "Paris Saint-Germain",
+    "#004170",
+    "#da291c",
+    "#ffffff",
+    "actual",
+    "2025-26",
+    "",
+    27,
+  ],
+  [
+    "nike x psg",
+    "PSG",
+    "Paris Saint-Germain",
+    "#004170",
+    "#da291c",
+    "#ffffff",
+    "especial",
+    "2025-26",
+    "Collab Jordan",
+    35,
+  ],
+  [
+    "inter miami",
+    "MIA",
+    "Inter Miami",
+    "#f8b300",
+    "#000000",
+    "#000000",
+    "especial",
+    "2025",
+    "Messi",
+    35,
+  ],
+  [
+    "flamengo",
+    "FLA",
+    "Flamengo",
+    "#c8102e",
+    "#000000",
+    "#c8102e",
+    "actual",
+    "2025-26",
+    "",
+    27,
+  ],
+  [
+    "italia 2006",
+    "ITA",
+    "Italia 2006",
+    "#008c45",
+    "#cd212a",
+    "#008c45",
+    "retro",
+    "2006",
+    "Adidas",
+    32,
+  ],
+  [
+    "kaka",
+    "KAK",
+    "Kaká",
+    "#000000",
+    "#ffd700",
+    "#8b0000",
+    "retro",
+    "2007",
+    "Milán",
+    32,
+  ],
 ];
 
 function slugify(s) {
@@ -97,17 +394,31 @@ async function get(url) {
 /** Extract product slugs + real titles from the category listing. */
 async function fetchListing() {
   const html = await get(SOURCE);
-  const links = [...new Set([...html.matchAll(/href="(\/jersey\/[a-z0-9-]+\.html)"/g)].map((m) => m[1]))];
+  const links = [
+    ...new Set(
+      [...html.matchAll(/href="(\/jersey\/[a-z0-9-]+\.html)"/g)].map(
+        (m) => m[1],
+      ),
+    ),
+  ];
   const out = [];
   for (const link of links) {
     try {
       const h = await get("https://repsstar.com" + link);
       const t = h.match(/<h1 class="product-title">([^<]+)<\/h1>/);
       const price = h.match(/data-cms-price="(\d+)"/);
-      const img = h.match(/<img[^>]*src="(https:\/\/si\.geilicdn\.com\/[^"]+)"[^>]*alt="[^"]*"/);
+      const img = h.match(
+        /<img[^>]*src="(https:\/\/si\.geilicdn\.com\/[^"]+)"[^>]*alt="[^"]*"/,
+      );
       if (!t) continue;
       const [name, wid] = t[1].split("|").map((s) => s.trim());
-      out.push({ slug: link, title: name, weidianId: wid || "", priceCny: price ? Number(price[1]) : null, imageUrl: img?.[1] || "" });
+      out.push({
+        slug: link,
+        title: name,
+        weidianId: wid || "",
+        priceCny: price ? Number(price[1]) : null,
+        imageUrl: img?.[1] || "",
+      });
     } catch {
       // a single product page failing shouldn't kill the sync — skip it
     }
@@ -127,7 +438,9 @@ function buildRows(listed) {
     const lower = p.title.toLowerCase();
     if (EXCLUDE.test(p.title)) continue;
     // longest match wins so "real madrid blue" beats "real madrid home" etc.
-    const matched = CURATED.filter((c) => lower.includes(c[0])).sort((a, b) => b[0].length - a[0].length)[0];
+    const matched = CURATED.filter((c) => lower.includes(c[0])).sort(
+      (a, b) => b[0].length - a[0].length,
+    )[0];
     if (!matched) continue;
     const [, sid, name, c1, c2, c3, edition, season, note, price] = matched;
     if (note && usedNotes.has(sid + note)) continue; // primary slot already taken — skip
@@ -135,8 +448,16 @@ function buildRows(listed) {
     const yr = (season.match(/(\d{4})/) || [])[1] || "current";
     const n = slugify(note);
     let id = `${sid.toLowerCase()}-${yr}`;
-    if (n === "alterna" || n === "visitante") id = `${sid.toLowerCase()}-away-${yr}`;
-    else if (n === "collab" || n === "collabjordan" || n === "messi" || n === "kids" || n === "euro") id = `${sid.toLowerCase()}-${n}-${yr}`;
+    if (n === "alterna" || n === "visitante")
+      id = `${sid.toLowerCase()}-away-${yr}`;
+    else if (
+      n === "collab" ||
+      n === "collabjordan" ||
+      n === "messi" ||
+      n === "kids" ||
+      n === "euro"
+    )
+      id = `${sid.toLowerCase()}-${n}-${yr}`;
     else if (n === "adidas" || n === "milán") id = `${sid.toLowerCase()}-${yr}`;
     else if (n) id = `${sid.toLowerCase()}-${n}-${yr}`;
     const cleanTitle = p.title
@@ -147,7 +468,12 @@ function buildRows(listed) {
     rows.push({
       id,
       slot: slot++,
-      club: { id: sid.toLowerCase(), name, short: sid, colors: { primary: c1, secondary: c2, accent: c3 } },
+      club: {
+        id: sid.toLowerCase(),
+        name,
+        short: sid,
+        colors: { primary: c1, secondary: c2, accent: c3 },
+      },
       season,
       name: cleanTitle,
       edition,
@@ -161,7 +487,8 @@ function buildRows(listed) {
       description: `Camiseta importada bajo pedido. Foto real del proveedor (Weidian ${p.weidianId || "—"}). Costo de importación ¥${p.priceCny ?? "?"}.`,
     });
   }
-  if (rows.length === 0) throw new Error("no curated products found — source layout likely changed");
+  if (rows.length === 0)
+    throw new Error("no curated products found — source layout likely changed");
   return rows;
 }
 
